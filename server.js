@@ -12,6 +12,7 @@ const fs = require("fs");
 const crypto = require("crypto");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = Number(process.env.PORT || 3000);
 const production = process.env.NODE_ENV === "production";
 const required = ["SESSION_SECRET", "ADMIN_EMAIL", "ADMIN_PASSWORD"];
