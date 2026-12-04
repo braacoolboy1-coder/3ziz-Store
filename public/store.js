@@ -1,5 +1,6 @@
 let catalog={},methods=[],game="PUBG Mobile",pack="",user=null,lang="en";
 const $=id=>document.getElementById(id);
+$("closeModal").onclick=()=> $("modal").classList.remove("show");
 function say(title,message){$("mt").textContent=title;$("msg").textContent=message;$("modal").classList.add("show")}
 async function api(url,opts={}){let r=await fetch(url,{credentials:"same-origin",...opts});let d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Request failed");return d}
 async function init(){let d=await api("/api/catalog");catalog=d.catalog;methods=d.methods;render();let me=await api("/api/me");user=me.user;account();if(user)loadOrders()}
